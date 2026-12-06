@@ -5,10 +5,9 @@
 <style>
 /* VOICE tierna, sobria, ordenada · IDEA tarjeta de programa impresa · PICTURE la línea del tiempo misma
    COLOUR marfil #FAF8F2, verde olivo, dorado suave · TYPE Cormorant + Jost · LAYOUT una columna con horas colgadas */
-:root{color-scheme:light dark;--bg:light-dark(#FAF8F2,#1b1d18);--ink:light-dark(#2b2b26,#ece8dc);--mute:light-dark(#77756a,#a7a394);--olive:light-dark(#5f6b48,#a9b88c);--gold:light-dark(#b08d4a,#d2b47a);--line:light-dark(#e4dfd0,#34372e);--rev:light-dark(#f4ead2,#3a3322)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#FAF8F2;--ink:#2f2e28;--mute:#7d7a6c;--olive:#5f6b48;--gold:#b08d4a;--line:#e6dfcc;--rev:#f5ebd3;--card:#fffdf8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) radial-gradient(circle at 50% 0,#fff 0,transparent 60%) no-repeat;color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
 .wrap{max-width:860px;margin:auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
 .r{background:var(--rev);border-radius:4px;padding:0 4px}.r::before{content:"* ";color:var(--gold);font-weight:600}
@@ -19,13 +18,15 @@ header>*{animation:up 1.1s ease both}header>*:nth-child(2){animation-delay:.2s}h
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{text-align:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
+header{text-align:center;padding-bottom:28px}
+header::after{content:"❦";display:block;color:var(--gold);font-size:26px;margin-top:22px}
+header h1{font-style:italic;font-weight:500}
 header h1{font-size:clamp(40px,7vw,56px);color:var(--olive)}
 header p{margin:8px 0 0;color:var(--mute)}
 .verse{font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;margin:18px auto 0;max-width:34em}
 .legend{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:20px;font-size:14px;color:var(--mute)}
 nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0;margin-bottom:8px}
-nav a{flex:none;font-size:14px;color:var(--olive);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+nav{justify-content:center;flex-wrap:wrap}nav a{background:var(--card);flex:none;font-size:14px;color:var(--olive);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
 </style>
 <div class="wrap">
 <header>
@@ -36,7 +37,7 @@ nav a{flex:none;font-size:14px;color:var(--olive);text-decoration:none;border:1p
 </header>
 <nav id="nav"></nav>
 <style>
-.blk{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 24px;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px clamp(18px,3vw,34px)!important;margin:18px 0;box-shadow:0 6px 24px -14px rgba(95,107,72,.35);display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 24px;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
 .t{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold);white-space:nowrap;line-height:1.1}
 .t small{display:block;font-family:Jost,sans-serif;font-size:13px;color:var(--mute)}
 .blk h2{font-size:32px;margin-bottom:6px}
@@ -51,7 +52,7 @@ h3{font-size:13px;font-weight:500;color:var(--olive);margin:16px 0 0;letter-spac
 </style>
 <main id="prog"></main>
 <style>
-.foot{padding-top:30px}.foot h2{font-size:30px;margin-bottom:10px;color:var(--olive)}
+.foot{margin-top:24px;padding:28px clamp(18px,3vw,34px);background:var(--card);border:1px solid var(--line);border-radius:18px}.foot h2{font-size:30px;margin-bottom:10px;color:var(--olive)}
 .foot ol{padding-left:1.2em}.foot li{display:list-item;border:0;padding:5px 0}
 </style>
 <section class="foot">
