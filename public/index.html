@@ -5,7 +5,7 @@
 <style>
 /* VOICE tierna, sobria, ordenada · IDEA tarjeta de programa impresa · PICTURE la línea del tiempo misma
    COLOUR marfil #FAF8F2, verde olivo, dorado suave · TYPE Cormorant + Jost · LAYOUT una columna con horas colgadas */
-:root{color-scheme:light;--bg:#FAF8F2;--ink:#2f2e28;--mute:#7d7a6c;--olive:#5f6b48;--gold:#b08d4a;--line:#e6dfcc;--rev:#f5ebd3;--card:#fffdf8}
+:root{color-scheme:light;--bg:#FAF8F2;--ink:#2f2e28;--mute:#7d7a6c;--olive:#5f6b48;--gold:#b08d4a;--line:#e6dfcc;--rev:#f5ebd3;--card:rgba(255,253,248,.82)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg) radial-gradient(circle at 50% 0,#fff 0,transparent 60%) no-repeat;color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
@@ -28,7 +28,8 @@ header p{margin:8px 0 0;color:var(--mute)}
 nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0;margin-bottom:8px}
 nav{justify-content:center;flex-wrap:wrap}nav a{background:var(--card);flex:none;font-size:14px;color:var(--olive);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
 </style>
-<div class="wrap">
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+<div class="wrap" style="position:relative;z-index:1">
 <header>
 <h1>Kamila &amp; David</h1>
 <p>Sábado 12 de diciembre de 2026 · Cocoyoc, Morelos</p>
@@ -37,7 +38,7 @@ nav{justify-content:center;flex-wrap:wrap}nav a{background:var(--card);flex:none
 </header>
 <nav id="nav"></nav>
 <style>
-.blk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px clamp(18px,3vw,34px)!important;margin:18px 0;box-shadow:0 6px 24px -14px rgba(95,107,72,.35);display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 24px;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.blk{background:var(--card);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:18px;padding:28px clamp(18px,3vw,34px)!important;margin:18px 0;box-shadow:0 6px 24px -14px rgba(95,107,72,.35);display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 24px;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
 .t{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold);white-space:nowrap;line-height:1.1}
 .t small{display:block;font-family:Jost,sans-serif;font-size:13px;color:var(--mute)}
 .blk h2{font-size:32px;margin-bottom:6px}
@@ -114,5 +115,17 @@ document.getElementById("prog").innerHTML=P.map(b=>`<section class="blk rv" id="
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 requestAnimationFrame(()=>document.querySelectorAll(".rv").forEach(x=>io.observe(x)));
 document.getElementById("nav").innerHTML=P.map(b=>`<a href="#${b.id}">${b.t} ${b.h.split(" ")[0]}</a>`).join("");
+}
+
+{
+const c=document.getElementById("fx"),x=c.getContext("2d");let W,H,ps=[];
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
+size();addEventListener("resize",size);
+const cols=["176,141,74","95,107,72","210,180,122"];
+for(let i=0;i<Math.min(70,Math.round(innerWidth/18));i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,vx:(Math.random()-.5)*.25,vy:-.15-Math.random()*.35,a:.25+Math.random()*.45,p:Math.random()*6.28,c:cols[i%3]});
+const draw=()=>{x.clearRect(0,0,W,H);for(const q of ps){q.p+=.02;q.x+=q.vx+Math.sin(q.p)*.2;q.y+=q.vy;if(q.y<-10){q.y=H+10;q.x=Math.random()*W}if(q.x<-10)q.x=W+10;if(q.x>W+10)q.x=-10;
+const g=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*3);g.addColorStop(0,`rgba(${q.c},${q.a*(.7+.3*Math.sin(q.p*2))})`);g.addColorStop(1,`rgba(${q.c},0)`);x.fillStyle=g;x.beginPath();x.arc(q.x,q.y,q.r*3,0,6.29);x.fill()}
+if(!still)requestAnimationFrame(draw)};draw();
 }
 </script></body></html>
