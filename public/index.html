@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programa Kamila y David</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE tierna, sobria, ordenada · IDEA tarjeta de programa impresa · PICTURE la línea del tiempo misma
+   COLOUR marfil #FAF8F2, verde olivo, dorado suave · TYPE Cormorant + Jost · LAYOUT una columna con horas colgadas */
+:root{color-scheme:light dark;--bg:light-dark(#FAF8F2,#1b1d18);--ink:light-dark(#2b2b26,#ece8dc);--mute:light-dark(#77756a,#a7a394);--olive:light-dark(#5f6b48,#a9b88c);--gold:light-dark(#b08d4a,#d2b47a);--line:light-dark(#e4dfd0,#34372e);--rev:light-dark(#f4ead2,#3a3322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:860px;margin:auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.r{background:var(--rev);border-radius:4px;padding:0 4px}.r::before{content:"* ";color:var(--gold);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}}
+header>*{animation:up 1.1s ease both}header>*:nth-child(2){animation-delay:.2s}header>*:nth-child(3){animation-delay:.4s}header>*:nth-child(4){animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.blk:hover .t{color:var(--olive);transition:color .3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{text-align:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(40px,7vw,56px);color:var(--olive)}
+header p{margin:8px 0 0;color:var(--mute)}
+.verse{font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;margin:18px auto 0;max-width:34em}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:20px;font-size:14px;color:var(--mute)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0;margin-bottom:8px}
+nav a{flex:none;font-size:14px;color:var(--olive);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+</style>
+<div class="wrap">
+<header>
+<h1>Kamila &amp; David</h1>
+<p>Sábado 12 de diciembre de 2026 · Cocoyoc, Morelos</p>
+<p class="verse fade">“Grandes cosas ha hecho el Señor con nosotros; estaremos alegres.” — Salmo 126:3</p>
+<div class="legend"><span><span class="r">Propuesta mía, por revisar</span></span><span>Texto normal = lo que ya tenían</span></div>
+</header>
+<nav id="nav"></nav>
+<style>
+.blk{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 24px;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.t{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold);white-space:nowrap;line-height:1.1}
+.t small{display:block;font-family:Jost,sans-serif;font-size:13px;color:var(--mute)}
+.blk h2{font-size:32px;margin-bottom:6px}
+.note{color:var(--mute);font-size:15px;margin:0 0 10px}
+ul{list-style:none;padding:0;margin:8px 0 0}
+li{padding:7px 0;border-top:1px dashed var(--line);display:flex;gap:12px;flex-wrap:wrap}
+li:first-child{border-top:0}
+li b{font-weight:500;flex:0 0 13em}
+li span{flex:1 1 14em}
+h3{font-size:13px;font-weight:500;color:var(--olive);margin:16px 0 0;letter-spacing:.02em}
+@media(max-width:600px){.blk{grid-template-columns:1fr}.t{margin-bottom:6px}li b{flex-basis:100%}}
+</style>
+<main id="prog"></main>
+<style>
+.foot{padding-top:30px}.foot h2{font-size:30px;margin-bottom:10px;color:var(--olive)}
+.foot ol{padding-left:1.2em}.foot li{display:list-item;border:0;padding:5px 0}
+</style>
+<section class="foot">
+<h2>Notas para revisar juntos</h2>
+<ol>
+<li>Salida de la ceremonia con “Oh Happy Day”: un testimonio desde el primer paso como esposos.</li>
+<li>La ceremonia se queda en 60 minutos completos, de 14:00 a 15:00.</li>
+<li><span class="r">Le di al DJ una lista “cerrada”: que no ponga nada fuera de ella sin preguntar (sobre todo reguetón/explícitas). Conviene mandársela por escrito.</span></li>
+<li>Responsables: bienvenida y animación con DJ, Walter y Chayanne (damo de honor, con micrófono) · bendición de alimentos: Alex · alabanza: Galilea Reyes. <span class="r">Falta definir voz y piano/guitarra, y quién cuida la Biblia de firmas y los regalos.</span></li>
+<li><span class="r">Tono general: arrancar clásico y elegante (violín), pasar a clásicas de los 80, Elton John, Billy Joel y trova, y subir poco a poco hasta cerrar con Latin Mafia.</span></li>
+<li>Corregí nombres: Pachelbel, Bocelli.</li>
+</ol>
+</section>
+</div>
+<script>
+{
+const R=s=>`<span class="r">${s}</span>`;
+const P=[
+{id:"recepcion",t:"13:30",e:"14:00",h:"Recepción",n:"Llegada de invitados · sesión de fotos de damos (10 min) · violín en vivo",g:[["Violín",[
+["The Blue Danube","Johann Strauss II"],["Waltz No. 2","Shostakovich"],["Por una cabeza","Carlos Gardel"],["Por ti volaré","Andrea Bocelli"],["Canon en D","Pachelbel"],["Eine kleine Nachtmusik","Mozart"],["Aleluya","Handel / L. Cohen"],[R("Sublime gracia"),R("himno, para cerrar y anunciar el inicio")]]]]},
+{id:"ceremonia",t:"14:00",e:"15:00",h:"Ceremonia cristiana",n:"60 minutos completos · lo más importante del día · Alabanza: Galilea Reyes · "+R("voz y piano/guitarra por definir"),g:[["Orden",[
+["Entrada del novio",R("“Cuán grande es Él” en violín (David P.)")],
+["Entrada de damos y damas","Bernardo y Arianna · Christofer y Ana · Santiago y Ximena · Luigi y Melanie · Chayanne y Naty · Isra y Pauly · Rubén y Metz · Robert y Emitu"],
+["Entrada de damos (divertida)",R("“Happy” – Pharrell Williams (corto, 1 min)")],
+["Entrada de la novia","La bondad de Dios en violín (David P.) · Kamila con papá y mamá"],
+["Alabanza de inicio","1. Ofrenda – Majo y Dan · 2. Yo también – Hillsong"],
+["Predica",R("Pastor por confirmar")],
+["Entrega de anillos","Concerning Hobbits (La Comarca)"],
+["Votos","Feels Like Home – Chantal Kreviazuk (de fondo)"],
+["Lavado de pies",R("“Lord, I Need You” – Matt Maher (o “Te necesito” en español, violín)")],
+["Alabanza final","Santo por siempre"],
+["Oración y presentación",R("El pastor los presenta como esposos")],
+["Salida","Oh Happy Day – Edwin Hawkins Singers"]]]]},
+{id:"coctel",t:"15:00",e:"15:45",h:"Cóctel de bienvenida",n:"Biblia de firmas para dedicar un versículo (Biblia tía Laura Castro) · cámara instantánea · sesión fotos damos 10 min",g:[["Menú",[["Bebidas","Margaritas · agua de pepino "+R("· opción sin alcohol a la vista")],["Botana fresca","Pepino, jícama, zanahoria"],["Mobiliario","Periqueras"]]],["Música · 45 min (clásicas bellas, 80s y trova)",[
+[R("Your Song"),R("Elton John")],[R("Just the Way You Are"),R("Billy Joel")],[R("The Way You Look Tonight"),R("Frank Sinatra")],[R("Wonderful Tonight"),R("Eric Clapton")],[R("Tiny Dancer"),R("Elton John")],[R("L-O-V-E"),R("Nat King Cole")],[R("Can't Help Falling in Love"),R("Elvis Presley")],[R("Lovely Day"),R("Bill Withers")],[R("Contigo aprendí"),R("Armando Manzanero")],[R("Yolanda"),R("Pablo Milanés")],[R("Te doy una canción"),R("Silvio Rodríguez")],[R("Coincidir"),R("Macaco")],[R("What a Wonderful World"),R("Louis Armstrong")],[R("Rescue"),R("Lauren Daigle")]]]]},
+{id:"acomodo",t:"15:45",h:"Acomodo de invitados",n:"Escoger la papiroflexia y poner en el QR la mesa de cada quien",g:[["DJ",[[R("Canción"),R("“She’s Got a Way” – Billy Joel")],["Animación","DJ, Walter y Chayanne (con micrófono)"]]]]},
+{id:"entrada",t:"15:55",h:"Entrada de novios",n:"Se activan chisperos",g:[["DJ",[[R("Canción"),R("“Fly Me to the Moon” – Frank Sinatra · entrar bailando tranquilos")],["Bendición de alimentos","Alex · antes del 1er tiempo"]]]]},
+{id:"banquete",t:"16:00",e:"17:00",h:"Banquete",n:"Violín en vivo · David P.",g:[["Tiempos",[["1er tiempo",R("por definir con banquetero")],["2do tiempo",R("por definir")]]],["Violín · 1 hora",[
+[R("Perfect"),R("Ed Sheeran")],[R("A Thousand Years"),R("Christina Perri")],[R("La vie en rose"),R("Édith Piaf")],[R("Viva la vida"),R("Coldplay")],[R("Somewhere Only We Know"),R("Keane")],[R("Bésame mucho"),R("Consuelo Velázquez")],[R("Cielito lindo"),R("tradicional")],[R("10,000 Reasons"),R("Matt Redman")],[R("Way Maker"),R("Sinach")],[R("Tu fidelidad"),R("himno")]]]]},
+{id:"brindis",t:"17:00",e:"17:15",h:"Brindis y vals",g:[["Orden",[
+["Brindis · 6 min","Ema y Berna "+R("· de fondo: violín suave")],
+["Vals novio con mamá · 3 min",R("“Because You Loved Me” – Celine Dion")],
+["Vals novia con papá · 3 min",R("“Cinderella” – Steven Curtis Chapman")],
+["Vals de novios · 2:40 min","Jardín – Majo y Dan (desde 1:41)"]]]]},
+{id:"baile",t:"17:15",e:"18:15",h:"Baile · 1ª apertura",g:[["",[["Apertura de pista","September – Earth, Wind & Fire"]]],["DJ · 1 hora (de lento a arriba)",[
+[R("Lady in Red"),R("Chris de Burgh · para empezar lento")],[R("I'm Still Standing"),R("Elton John")],[R("Uptown Girl"),R("Billy Joel")],[R("Take On Me"),R("a-ha")],[R("Africa"),R("Toto")],[R("I Wanna Dance with Somebody"),R("Whitney Houston")],[R("Don't Stop Me Now"),R("Queen")],[R("Footloose"),R("Kenny Loggins")],[R("Can't Stop the Feeling"),R("Justin Timberlake")],["Hay que ser minero",""],["Biri biri bamba",""],["YMCA","Village People"],[R("La Bamba"),R("Ritchie Valens")],[R("Payaso de rodeo"),R("Caballo Dorado")],[R("Feel It"),R("TobyMac")],[R("Danzando"),R("Gateway Worship Español")]]]]},
+{id:"tradiciones",t:"18:15",e:"18:30",h:"Tradiciones, juegos y pastel",g:[["Orden",[
+["Pastel",R("“Sugar, Sugar” – The Archies")],
+["Víbora de la mar · mujeres",R("“La víbora de la mar” (tradicional)")],
+["Ramo","Dancing Queen – ABBA"],
+["Víbora de la mar · hombres",R("“La víbora de la mar” (tradicional)")],
+["Corbata","Everybody – Backstreet Boys (desde 0:36)"]]]]},
+{id:"baile2",t:"18:30",e:"20:30",h:"Baile y barra de esquites",n:"19:30 se abre la barra de esquites",g:[["DJ",[
+["2ª apertura de pista",R("“Vivir mi vida” – Marc Anthony")],[R("Siguen"),R("Mamma Mia – ABBA · Footloose – Kenny Loggins · Juana la cubana – Fito Olivares · El listón de tu pelo – Los Ángeles Azules · Cumbia del sol – Guillermo Buitrago · Rock Around the Clock – Bill Haley")],[R("Cierre de la fiesta"),R("“Quiéreme” – Latin Mafia (la más reciente) · revisar letra completa antes")]]]]},
+{id:"fin",t:"20:30",h:"Fin del evento",g:[["",[["Momento de oración","Por los novios "+R("(¿pastor o papás?)")],["Canción",R("“La bendición” (The Blessing, en español) – Elevation / Kari Jobe")]]]]},
+{id:"desalojo",t:"20:30",e:"21:20",h:"Desalojo",g:[["",[[R("Fondo"),R("“Goodness of God” instrumental")],[R("Responsable"),R("¿Quién cuida regalos, Biblia de firmas y fotos instantáneas?")]]]]}
+];
+document.getElementById("prog").innerHTML=P.map(b=>`<section class="blk rv" id="${b.id}"><div class="t">${b.t}${b.e?`<small>a ${b.e} hrs</small>`:"<small>hrs</small>"}</div><div><h2>${b.h}</h2>${b.n?`<p class="note">${b.n}</p>`:""}${b.g.filter(g=>Array.isArray(g[1])).map(([k,l])=>`${k?`<h3>${k}</h3>`:""}<ul>${l.map(([a,c])=>`<li><b>${a}</b><span>${c}</span></li>`).join("")}</ul>`).join("")}</div></section>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+requestAnimationFrame(()=>document.querySelectorAll(".rv").forEach(x=>io.observe(x)));
+document.getElementById("nav").innerHTML=P.map(b=>`<a href="#${b.id}">${b.t} ${b.h.split(" ")[0]}</a>`).join("");
+}
+</script></body></html>
