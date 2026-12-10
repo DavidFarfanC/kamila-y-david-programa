@@ -49,6 +49,8 @@ li:first-child{border-top:0}
 li b{font-weight:500;flex:0 0 13em}
 li span{flex:1 1 14em}
 .cp{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.cp li{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}.cp li span{flex:none;display:flex;align-items:center;gap:8px}.cp li span:last-child{justify-content:flex-end}.cp i{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:20px}.ic{width:20px;height:20px;fill:var(--olive);opacity:.8;flex:none}.cp li span:last-child .ic{fill:var(--gold)}
+.q{margin:18px 0 0;padding:16px 20px;border-left:3px solid var(--gold);background:#fbf6ea;border-radius:0 12px 12px 0}.q b{font-size:13px;color:var(--olive);font-weight:500}.q p{margin:6px 0 0;font-family:"Cormorant Garamond",serif;font-size:19px;font-style:italic;line-height:1.45}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--olive);flex:none}
 h3{font-size:13px;font-weight:500;color:var(--olive);margin:16px 0 0;letter-spacing:.02em}
 @media(max-width:600px){.blk{grid-template-columns:1fr}.t{margin-bottom:6px}li b{flex-basis:100%}}
 </style>
@@ -57,12 +59,14 @@ h3{font-size:13px;font-weight:500;color:var(--olive);margin:16px 0 0;letter-spac
 .foot{margin-top:24px;padding:28px clamp(18px,3vw,34px);background:var(--card);border:1px solid var(--line);border-radius:18px}.foot h2{font-size:30px;margin-bottom:10px;color:var(--olive)}
 .foot ol{padding-left:1.2em}.foot li{display:list-item;border:0;padding:5px 0}
 </style>
+<section class="foot chk"><h2>Pendientes por decidir</h2><label><input type="checkbox"><span>¿Habrá entrada de los papás de los novios?</span></label><label><input type="checkbox"><span>¿Cortejo de damas y damos antes o después del novio?</span></label><label><input type="checkbox"><span>¿Quién llevará los anillos?</span></label><label><input type="checkbox"><span>¿Ya escribieron sus votos?</span></label><label><input type="checkbox"><span>¿Fotos de los novios con sus papás al terminar?</span></label><label><input type="checkbox"><span>¿Quién da la señal al DJ para cada canción?</span></label><label><input type="checkbox"><span>¿Quién organiza la salida de los novios?</span></label><label><input type="checkbox"><span>Coordinador(a) de entradas: confirma al DJ, fotógrafo, pastor y cortejo que todo está listo</span></label><label><input type="checkbox"><span>Nombres: DJ · fotógrafo · videógrafo · coordinador de ceremonia · encargado del cortejo</span></label><label><input type="checkbox"><span>¿Quién cuida la Biblia de firmas y los regalos?</span></label><label><input type="checkbox"><span>Voz y piano/guitarra para la alabanza</span></label></section>
 <section class="foot">
 <h2>Notas para revisar juntos</h2>
 <ol>
 <li>Salida de la ceremonia con “Oh Happy Day”: un testimonio desde el primer paso como esposos.</li>
 <li>La ceremonia se queda en 60 minutos completos, de 14:00 a 15:00.</li>
 <li><span class="r">Le di al DJ una lista “cerrada”: que no ponga nada fuera de ella sin preguntar (sobre todo reguetón/explícitas). Conviene mandársela por escrito.</span></li>
+<li>Datos: Pastor Alex Awad · ceremonia en Cocoyoc, Morelos · 60 min.</li>
 <li>Responsables: bienvenida y animación con DJ, Walter y Chayanne (damo de honor, con micrófono) · bendición de alimentos: Alex · alabanza: Galilea Reyes. <span class="r">Falta definir voz y piano/guitarra, y quién cuida la Biblia de firmas y los regalos.</span></li>
 <li><span class="r">Tono general: arrancar clásico y elegante (violín), pasar a clásicas de los 80, Elton John, Billy Joel y trova, y subir poco a poco hasta cerrar con Latin Mafia.</span></li>
 <li>Corregí nombres: Pachelbel, Bocelli.</li>
@@ -76,20 +80,40 @@ const SUIT='<svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="5" r="3"/><p
 const DRESS='<svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="5" r="3"/><path d="M9.5 9h5l1 4 3.5 9H5l3.5-9z"/></svg>';
 const CP=l=>`<ol class="cp">${l.map(x=>{const[a,b]=x.split("|");return`<li><span>${SUIT}${a}</span><i>&amp;</i><span>${DRESS}${b}</span></li>`}).join("")}</ol>`;
 const P=[
-{id:"recepcion",t:"13:30",e:"14:00",h:"Recepción",n:"Llegada de invitados · sesión de fotos de damos (10 min) · violín en vivo",g:[["Violín",[
-["The Blue Danube","Johann Strauss II"],["Waltz No. 2","Shostakovich"],["Por una cabeza","Carlos Gardel"],["Por ti volaré","Andrea Bocelli"],["Canon en D","Pachelbel"],["Eine kleine Nachtmusik","Mozart"],["Aleluya","Handel / L. Cohen"],[R("Sublime gracia"),R("himno, para cerrar y anunciar el inicio")]]]]},
-{id:"ceremonia",t:"14:00",e:"15:00",h:"Ceremonia cristiana",n:"60 minutos completos · lo más importante del día · Alabanza: Galilea Reyes · "+R("voz y piano/guitarra por definir"),g:[["Orden",[
-["Entrada del novio",R("“Cuán grande es Él” en violín (David P.)")],
-["Entrada de damos y damas",R("“A Thousand Years” en violín")+CP(["Bernardo|Arianna","Christofer|Ana","Santiago|Ximena","Luigi|Melanie","Chayanne|Naty","Isra|Pauly","Rubén|Metz","Robert|Emitu"])],
-["Entrada de la novia","La bondad de Dios en violín (David P.) · Kamila con papá y mamá"],
-["Alabanza de inicio","1. Ofrenda – Majo y Dan · 2. Yo también – Hillsong"],
-["Predica","Pastor Alex Awad"],
-["Entrega de anillos","Concerning Hobbits (La Comarca)"],
-["Votos","Feels Like Home – Chantal Kreviazuk (de fondo)"],
-["Lavado de pies",R("“Lord, I Need You” – Matt Maher (o “Te necesito” en español, violín)")],
-["Alabanza final","Santo por siempre"],
-["Oración y presentación",R("El pastor los presenta como esposos")],
-["Salida","Oh Happy Day – Edwin Hawkins Singers"]]]]},
+{id:"fotos",t:"11:50",e:"13:00",h:"Sesión de fotos previa",n:"Todos listos y vestidos antes de las 11:50 "+R("hora por confirmar"),g:[["Minuto a minuto",[
+["11:50 – 12:20","Fotos de la novia con sus damas"],
+["12:20 – 12:45","Fotos del novio con sus damos"],
+["12:45 – 13:00","Fotos grupales de damas y damos"]]],["Por confirmar",[
+[R("Fotos individuales"),R("¿De la novia y del novio por separado?")],
+[R("Avisos"),R("¿Quién avisa a cada grupo cuando es su turno?")]]]]},
+{id:"recepcion",t:"13:30",e:"14:00",h:"Recepción y acomodo",n:"Violín en vivo mientras llegan los invitados",g:[["Minuto a minuto",[
+["13:30","Apertura de recepción y bienvenida · <em>Recepción</em>"],
+["13:30 – 13:55","Ingreso y acomodo de invitados · <em>Personal de recepción</em>"],
+["13:55","Primera llamada para iniciar la ceremonia · <em>DJ</em>"],
+["13:55 – 14:00","Invitados toman sus lugares · <em>Coordinador</em>"]]],["Violín",[
+["The Blue Danube","Johann Strauss II"],["Waltz No. 2","Shostakovich"],["Por una cabeza","Carlos Gardel"],["Por ti volaré","Andrea Bocelli"],["Canon en D","Pachelbel"],["Eine kleine Nachtmusik","Mozart"],["Aleluya","Handel / L. Cohen"],[R("Sublime gracia"),R("himno, para cerrar y anunciar el inicio")]]]],
+q:["Guion del DJ · 13:55","Muy buenas tardes. Les damos la más cordial bienvenida y agradecemos que nos acompañen en este día tan especial. En unos momentos daremos inicio a la ceremonia, por lo que les pedimos amablemente tomar sus lugares y colocar sus teléfonos celulares en modo silencio. También les pedimos que, durante la entrada de la novia, eviten tomar fotografías o grabar videos. Nuestro fotógrafo capturará profesionalmente ese momento para que todos podamos disfrutarlo sin interrupciones. Una vez concluida la entrada, podrán tomar fotografías y videos con toda libertad, procurando no obstruir al equipo fotográfico. Muchas gracias por su comprensión. ¡Estamos a punto de comenzar!"]},
+{id:"ceremonia",t:"14:00",e:"15:00",h:"Ceremonia cristiana",n:"60 minutos completos · lo más importante del día · Pastor Alex Awad · Alabanza: Galilea Reyes · "+R("voz y piano/guitarra por definir"),g:[["Antes de iniciar",[
+["Pastor","Ya en el altar"],["DJ","Canciones de entrada listas"],["Foto y video","En sus posiciones"],["Coordinador de entradas","Confirma que todos estén listos"],["Invitados","Sentados"]]],["Entradas",[
+["14:00 · Inicio","El DJ anuncia el inicio, si hace falta"],
+["Entrada del novio",R("“Cuán grande es Él” en violín (David P.)")+" · llega y espera junto al pastor"],
+["Damos y damas",R("“A Thousand Years” en violín · ¿cortejo antes o después del novio?")+CP(["Bernardo|Arianna","Christofer|Ana","Santiago|Ximena","Luigi|Melanie","Chayanne|Naty","Isra|Pauly","Rubén|Metz","Robert|Emitu"])],
+["Entrada de la novia","La bondad de Dios en violín (David P.) · Kamila con papá y mamá · "+R("“La gloria de Dios” en el minuto a minuto: confirmar cuál")],
+["0:07 de la canción",R("El DJ pide ponerse de pie (segundo por confirmar)")],
+["Se abren las puertas","La novia avanza y llega junto al novio · invitados toman asiento"]]],["Desarrollo",[
+["1. Bienvenida y oración inicial","Pastor"],
+["2. Alabanza de inicio","Ofrenda – Majo y Dan · Yo también – Hillsong · Galilea Reyes"],
+["3. Lectura bíblica","Pastor "+R("¿qué pasaje?")],
+["4. Mensaje matrimonial","Pastor Alex Awad · micrófono abierto"],
+["5. Votos","Feels Like Home – Chantal Kreviazuk (de fondo)"],
+["6. Intercambio de anillos","Concerning Hobbits (La Comarca)"],
+["7. Lavado de pies",R("“Lord, I Need You” – Matt Maher (violín)")],
+["8. Oración por los esposos y bendición","Pastor"],
+["9. Alabanza final","Santo por siempre"],
+["10. Declaración de matrimonio y beso","Pastor"],
+["11. Presentación de los recién casados","Pastor"],
+["12. Salida de los novios","Oh Happy Day – Edwin Hawkins Singers"]]]],
+q:["Guion del DJ · entrada de la novia","Les pedimos ponerse de pie para recibir a la novia. En este momento, recibamos con mucho cariño a quien hoy llega para vivir uno de los momentos más especiales de su vida. ¡Démosle la bienvenida!"]},
 {id:"coctel",t:"15:00",e:"15:45",h:"Cóctel de bienvenida",n:"Biblia de firmas para dedicar un versículo (Biblia tía Laura Castro) · cámara instantánea · sesión fotos damos 10 min",g:[["Menú",[["Bebidas",R("Margaritas sin alcohol (mocktail)")+" · agua de pepino · todo sin alcohol"],["Botana fresca","Pepino, jícama, zanahoria"],["Mobiliario","Periqueras"]]],["Música · 45 min (clásicas bellas, 80s y trova)",[
 [R("Your Song"),R("Elton John")],[R("Just the Way You Are"),R("Billy Joel")],[R("The Way You Look Tonight"),R("Frank Sinatra")],[R("Wonderful Tonight"),R("Eric Clapton")],[R("Tiny Dancer"),R("Elton John")],[R("L-O-V-E"),R("Nat King Cole")],[R("Can't Help Falling in Love"),R("Elvis Presley")],[R("Lovely Day"),R("Bill Withers")],[R("Contigo aprendí"),R("Armando Manzanero")],[R("Yolanda"),R("Pablo Milanés")],[R("Te doy una canción"),R("Silvio Rodríguez")],[R("Coincidir"),R("Macaco")],[R("What a Wonderful World"),R("Louis Armstrong")],[R("Rescue"),R("Lauren Daigle")]]]]},
 {id:"acomodo",t:"15:45",h:"Acomodo de invitados",n:"Escoger la papiroflexia y poner en el QR la mesa de cada quien",g:[["DJ",[[R("Canción"),R("“She’s Got a Way” – Billy Joel")],["Animación","DJ, Walter y Chayanne (con micrófono)"]]]]},
@@ -114,7 +138,7 @@ const P=[
 {id:"fin",t:"20:30",h:"Fin del evento",g:[["",[["Momento de oración","Por los novios "+R("(¿pastor o papás?)")],["Canción",R("“La bendición” (The Blessing, en español) – Elevation / Kari Jobe")]]]]},
 {id:"desalojo",t:"20:30",e:"21:20",h:"Desalojo",g:[["",[[R("Fondo"),R("“Goodness of God” instrumental")],[R("Responsable"),R("¿Quién cuida regalos, Biblia de firmas y fotos instantáneas?")]]]]}
 ];
-document.getElementById("prog").innerHTML=P.map(b=>`<section class="blk rv" id="${b.id}"><div class="t">${b.t}${b.e?`<small>a ${b.e} hrs</small>`:"<small>hrs</small>"}</div><div><h2>${b.h}</h2>${b.n?`<p class="note">${b.n}</p>`:""}${b.g.filter(g=>Array.isArray(g[1])).map(([k,l])=>`${k?`<h3>${k}</h3>`:""}<ul>${l.map(([a,c])=>`<li><b>${a}</b><span>${c}</span></li>`).join("")}</ul>`).join("")}</div></section>`).join("");
+document.getElementById("prog").innerHTML=P.map(b=>`<section class="blk rv" id="${b.id}"><div class="t">${b.t}${b.e?`<small>a ${b.e} hrs</small>`:"<small>hrs</small>"}</div><div><h2>${b.h}</h2>${b.n?`<p class="note">${b.n}</p>`:""}${b.g.filter(g=>Array.isArray(g[1])).map(([k,l])=>`${k?`<h3>${k}</h3>`:""}<ul>${l.map(([a,c])=>`<li><b>${a}</b><span>${c}</span></li>`).join("")}</ul>`).join("")}${b.q?`<blockquote class="q"><b>${b.q[0]}</b><p>${b.q[1]}</p></blockquote>`:""}</div></section>`).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 requestAnimationFrame(()=>document.querySelectorAll(".rv").forEach(x=>io.observe(x)));
 document.getElementById("nav").innerHTML=P.map(b=>`<a href="#${b.id}">${b.t} ${b.h.split(" ")[0]}</a>`).join("");
